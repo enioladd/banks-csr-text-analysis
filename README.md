@@ -19,8 +19,6 @@ Eight standalone sustainability reports, one per bank per year:
 
 Reports were downloaded as PDFs from the banks' sustainability websites. The PDFs are not included in this repository because the banks hold the copyright. To reproduce the analysis, save the PDFs in `data/raw_pdfs/` named `bank_year.pdf` (for example `uba_2023.pdf`).
 
-**Banks left out.** Zenith Bank's PDFs contain page images with no text layer (OCR needed), GTCO's 2023 report is only 13 pages, and its 2024 file is a full annual report dominated by financial statements. Both can be added later.
-
 ## Method
 1. **Text extraction**: `pdftools` reads each PDF.
 2. **Cleaning** (`quanteda`): lowercase, remove punctuation, numbers, symbols, English stopwords, and a custom list of generic report words (for example "bank", "report", "sustainability").
@@ -66,7 +64,7 @@ Theme words per 1,000 words (average of 2023 and 2024):
 3. Run in order: `01_build_corpus.R` (builds the corpus), `02_analysis.R` (theme scores and charts; writes to `output/`), and optionally `03_check_dictionary.R` (prints sample passages and word frequencies for checking the dictionary).
 
 ## Next steps
-- Add Zenith Bank (OCR) and GTCO.
+- Add more banks.
 - Add a structural topic model to find themes from the data instead of a hand-built dictionary.
 - Validate the dictionary against a human-coded sample of passages.
 - Extend to earlier years.
